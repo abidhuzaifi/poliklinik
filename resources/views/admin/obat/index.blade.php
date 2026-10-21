@@ -1,84 +1,101 @@
-<x-layouts.app title="Manajemen Obat">
+<x-layouts.app title="Data Obat">
 
     {{-- Header --}}
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+    <div class="flex items-center gap-4 justify-between mb-6">
         <h2 class="text-2xl font-bold text-slate-800">
-            Manajemen Obat
+            Data Obat
         </h2>
 
-        <a href="{{ route('obat.create') }}" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 
-                  rounded-xl bg-primary hover:bg-primary/90 text-white 
-                  font-semibold text-sm transition shadow-sm">
-            <i class="fas fa-plus"></i>
+        <a href="{{ route('obat.create') }}" class="inline-flex items-center gap-2 px-5 py-2.5 
+                  bg-primary hover:bg-primary/90 
+                  text-white text-sm font-semibold 
+                  rounded-xl transition">
+            <i class="fas fa-plus text-xs"></i>
             Tambah Obat
         </a>
     </div>
 
-    {{-- Alert Success --}}
-    @if(session('success'))
-    <div class="mb-6 px-5 py-4 rounded-xl bg-green-50 border border-green-200 text-green-700 flex items-center gap-3">
-        <i class="fas fa-check-circle text-green-500"></i>
-        <p class="text-sm font-medium">{{ session('success') }}</p>
-    </div>
-    @endif
+    {{-- Card --}}
+    <div class="card bg-base-100 shadow-md rounded-2 border">
+        <div class="card-body p-0">
 
-    {{-- Table Card --}}
-    <div class="card bg-base-100 shadow-md rounded-2xl border border-slate-200 overflow-hidden">
-        <div class="overflow-x-auto">
-            <table class="w-full text-left text-sm text-slate-600">
-                <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
-                    <tr>
-                        <th class="px-6 py-4 font-semibold whitespace-nowrap">No</th>
-                        <th class="px-6 py-4 font-semibold whitespace-nowrap">Nama Obat</th>
-                        <th class="px-6 py-4 font-semibold whitespace-nowrap">Kemasan</th>
-                        <th class="px-6 py-4 font-semibold whitespace-nowrap">Harga</th>
-                        <th class="px-6 py-4 font-semibold whitespace-nowrap text-center">Aksi</th>
-                    </tr>
-                </thead>
-                <tbody class="divide-y divide-slate-100">
-                    @forelse($obats as $index => $item)
-                    <tr class="hover:bg-slate-50/50 transition duration-200">
-                        <td class="px-6 py-4">{{ $index + 1 }}</td>
-                        <td class="px-6 py-4 font-medium text-slate-800">{{ $item->nama_obat }}</td>
-                        <td class="px-6 py-4">{{ $item->kemasan }}</td>
-                        <td class="px-6 py-4">Rp {{ number_format($item->harga, 0, ',', '.') }}</td>
-                        <td class="px-6 py-4 flex justify-center gap-2">
-                            
-                            {{-- Tombol Edit --}}
-                            <a href="{{ route('obat.edit', $item->id) }}" 
-                               class="flex items-center justify-center w-8 h-8 rounded-lg 
-                                      bg-amber-100 text-amber-600 hover:bg-amber-200 transition"
-                               title="Edit">
-                                <i class="fas fa-edit text-sm"></i>
-                            </a>
+            <div class="overflow-x-auto">
+                <table class="table w-full">
 
-                            {{-- Tombol Hapus --}}
-                            <form action="{{ route('obat.destroy', $item->id) }}" method="POST" 
-                                  onsubmit="return confirm('Apakah Anda yakin ingin menghapus obat ini?');">
-                                @csrf
-                                @method('DELETE')
-                                <button type="submit" 
-                                        class="flex items-center justify-center w-8 h-8 rounded-lg 
-                                               bg-red-100 text-red-600 hover:bg-red-200 transition"
-                                        title="Hapus">
-                                    <i class="fas fa-trash-alt text-sm"></i>
-                                </button>
-                            </form>
-                            
-                        </td>
-                    </tr>
-                    @empty
-                    <tr>
-                        <td colspan="5" class="px-6 py-12 text-center text-slate-500">
-                            <div class="flex flex-col items-center justify-center">
-                                <i class="fas fa-pills text-4xl text-slate-300 mb-3"></i>
-                                <p>Belum ada data obat yang ditambahkan.</p>
-                            </div>
-                        </td>
-                    </tr>
-                    @endforelse
-                </tbody>
-            </table>
+                    {{-- Table Head --}}
+                    <thead class="bg-slate-50 text-slate-500 uppercase text-xs tracking-wider">
+                        <tr>
+                            <th class="px-6 py-4">Nama Obat</th>
+                            <th class="px-6 py-4">Kemasan</th>
+                            <th class="px-6 py-4">Harga</th>
+                            <th class="px-6 py-4 text-right">Aksi</th>
+                        </tr>
+                    </thead>
+
+                    {{-- Table Body --}}
+                    <tbody class="text-sm text-slate-700">
+                        @forelse($obats as $obat)
+                        <tr class="border-t border-slate-100 hover:bg-slate-50 transition">
+
+                            <td class="px-6 py-4 font-semibold text-slate-800">
+                                {{ $obat->nama_obat }}
+                            </td>
+
+                            <td class="px-6 py-4">
+                                <span class="inline-block px-3 py-1 text-xs font-semibold 
+                                             rounded-full bg-green-100 text-green-600">
+                                    {{ $obat->kemasan ?? '-' }}
+                                </span>
+                            </td>
+
+                            <td class="px-6 py-4 font-semibold text-slate-800">
+                                Rp {{ number_format($obat->harga, 0, ',', '.') }}
+                            </td>
+
+                            <td class="px-6 py-4 text-right">
+                                <div class="flex justify-end gap-2">
+
+                                    {{-- Edit --}}
+                                    <a href="{{ route('obat.edit', $obat->id) }}" class="inline-flex items-center gap-1 px-4 py-2 
+                                              bg-amber-500 hover:bg-amber-600 
+                                              text-black text-xs font-semibold 
+                                              rounded-lg transition">
+                                        <i class="fas fa-pen text-xs"></i>
+                                        Edit
+                                    </a>
+
+                                    {{-- Delete --}}
+                                    <form action="{{ route('obat.destroy', $obat->id) }}" method="POST">
+                                        @csrf
+                                        @method('DELETE')
+
+                                        <button type="submit"
+                                            onclick="return confirm('Yakin ingin menghapus obat ini?')" class="inline-flex items-center gap-1 px-4 py-2 
+                                                   bg-red-500 hover:bg-red-600 
+                                                   text-white text-xs font-semibold 
+                                                   rounded-lg transition">
+                                            <i class="fas fa-trash text-xs"></i>
+                                            Hapus
+                                        </button>
+                                    </form>
+
+                                </div>
+                            </td>
+
+                        </tr>
+                        @empty
+                        <tr>
+                            <td colspan="4" class="text-center py-12 text-slate-400">
+                                <i class="fas fa-inbox text-3xl mb-3 block"></i>
+                                Belum ada data obat
+                            </td>
+                        </tr>
+                        @endforelse
+                    </tbody>
+
+                </table>
+            </div>
+
         </div>
     </div>
 

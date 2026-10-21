@@ -1,7 +1,7 @@
 <x-layouts.app title="Data Pasien">
 
     {{-- Header --}}
-    <div class="flex items-center justify-between mb-6">
+    <div class="flex items-center gap-4 justify-between mb-6">
         <h2 class="text-2xl font-bold text-slate-800">
             Data Pasien
         </h2>
@@ -64,9 +64,9 @@
 
                                     {{-- Edit --}}
                                     <a href="{{ route('pasien.edit', $pasien->id) }}" class="inline-flex items-center gap-1 px-4 py-2
-                                              bg-amber-500 hover:bg-amber-600
-                                              text-white text-xs font-semibold
-                                              rounded-lg transition">
+                                            bg-amber-500 hover:bg-amber-600
+                                            text-black text-xs font-semibold
+                                            rounded-lg transition">
                                         <i class="fas fa-pen text-xs"></i>
                                         Edit
                                     </a>

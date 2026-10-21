@@ -1,14 +1,16 @@
 <x-layouts.app title="Data Poli">
 
     {{-- Header --}}
-    <div class="flex items-center justify-between mb-6">
+    <div class="flex items-center gap-4 justify-between mb-6">
         <h2 class="text-2xl font-bold text-slate-800">
             Data Poli
         </h2>
 
-        <a href="{{ route('polis.create') }}" class="btn bg-[#2d4499] hover:bg-[#1e2d6b] 
-                  text-white border-none rounded-lg px-5">
-            <i class="fas fa-plus"></i>
+        <a href="{{ route('polis.create') }}" class="inline-flex items-center gap-2 px-5 py-2.5 
+                bg-primary hover:bg-primary/90 
+                text-white text-sm font-semibold 
+                rounded-xl transition">
+            <i class="fas fa-plus text-xs"></i>
             Tambah Poli
         </a>
     </div>
@@ -54,19 +56,20 @@
                                 <div class="flex justify-end gap-2">
 
                                     {{-- Edit --}}
-                                    <a href="{{ route('polis.edit', $poli->id) }}" class="btn btn-sm bg-amber-500 hover:bg-amber-600 
-                                                  text-white border-none rounded-lg px-4">
-                                        <i class="fas fa-pen-to-square"></i>
+                                    <a href="{{ route('polis.edit', $poli->id) }}" class="inline-flex items-center gap-1 px-4 py-2 
+                                            bg-amber-500 hover:bg-amber-600 
+                                            text-black text-xs font-semibold 
+                                            rounded-lg transition">
+                                        <i class="fas fa-pen text-xs"></i>
                                         Edit
                                     </a>
-
                                     {{-- Delete --}}
                                     <form action="{{ route('polis.destroy', $poli->id) }}" method="POST">
                                         @csrf
                                         @method('DELETE')
                                         <button type="submit"
                                             onclick="return confirm('Yakin ingin menghapus poli ini?')" class="btn btn-sm bg-red-500 hover:bg-red-600 
-                                                       text-white border-none rounded-lg px-4">
+                                                    text-white border-none rounded-lg px-4">
                                             <i class="fas fa-trash"></i>
                                             Hapus
                                         </button>

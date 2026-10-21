@@ -9,74 +9,65 @@ use Illuminate\Support\Facades\Auth;
 
 class JadwalPeriksaController extends Controller
 {
-    public function index()
-    {
-        // Mengambil jadwal hanya untuk dokter yang sedang login
-        // Sesuaikan 'id_dokter' dengan nama kolom relasi di database Anda jika berbeda
-        $jadwals = JadwalPeriksa::where('id_dokter', Auth::id())->latest()->get();
-        return view('dokter.jadwal-periksa.index', compact('jadwals'));
+    public function index(){
+        $dokter = Auth::user();
+        $jadwalPeriksas = JadwalPeriksa::where('id_dokter', $dokter->id)->orderBy('hari')->get();
+        return view('dokter.jadwal-periksa.index', compact('jadwalPeriksas'));
     }
 
-    public function create()
-    {
+    public function create(){
         return view('dokter.jadwal-periksa.create');
     }
 
-    public function store(Request $request)
-    {
-        $validatedData = $request->validate([
-            'hari'        => 'required|string',
-            'jam_mulai'   => 'required',
-            'jam_selesai' => 'required',
-        ], [
-            'required' => ':attribute tidak boleh kosong.',
+    public function store(Request $request){
+        $request->validate([
+            'hari' => 'required',
+            'jam_mulai' => 'required',
+            'jam_selesai' => 'required'
         ]);
 
-        // Tambahkan ID dokter yang sedang login ke dalam data
-        $validatedData['id_dokter'] = Auth::id();
-        // Asumsi default status aktif saat dibuat, sesuaikan jika ada field status
-        // $validatedData['status'] = 'Aktif'; 
-
-        JadwalPeriksa::create($validatedData);
-
-        return redirect()->route('jadwal-periksa.index')->with('success', 'Jadwal periksa berhasil ditambahkan!');
-    }
-
-    public function edit(JadwalPeriksa $jadwal_periksa)
-    {
-        // Pengecekan keamanan: pastikan jadwal ini milik dokter yang login
-        if ($jadwal_periksa->id_dokter != Auth::id()) {
-            abort(403, 'Unauthorized action.');
-        }
-
-        return view('dokter.jadwal-periksa.edit', compact('jadwal_periksa'));
-    }
-
-    public function update(Request $request, JadwalPeriksa $jadwal_periksa)
-    {
-        if ($jadwal_periksa->id_dokter != Auth::id()) {
-            abort(403, 'Unauthorized action.');
-        }
-
-        $validatedData = $request->validate([
-            'hari'        => 'required|string',
-            'jam_mulai'   => 'required',
-            'jam_selesai' => 'required',
-            'status'      => 'nullable|string' // Jika Anda menggunakan field status
+        JadwalPeriksa::create([
+            'id_dokter' => Auth::id(),
+            'hari' => $request->hari,
+            'jam_mulai' => $request->jam_mulai,
+            'jam_selesai' => $request->jam_selesai
         ]);
 
-        $jadwal_periksa->update($validatedData);
-
-        return redirect()->route('jadwal-periksa.index')->with('success', 'Jadwal periksa berhasil diperbarui!');
+        return redirect()->route('jadwal-periksa.index')
+            ->with('message', 'Data Berhasil di Simpan')
+            ->with('type', 'success');
     }
 
-    public function destroy(JadwalPeriksa $jadwal_periksa)
-    {
-        if ($jadwal_periksa->id_dokter != Auth::id()) {
-            abort(403, 'Unauthorized action.');
-        }
+    public function edit($id){
+        $jadwalPeriksa = JadwalPeriksa::findOrFail($id);
+        return view('dokter.jadwal-periksa.edit', compact('jadwalPeriksa'));
+    }
 
-        $jadwal_periksa->delete();
-        return redirect()->route('jadwal-periksa.index')->with('success', 'Jadwal periksa berhasil dihapus!');
+    public function update(Request $request, string $id){
+        $request->validate([
+            'hari' => 'required',
+            'jam_mulai' => 'required',
+            'jam_selesai' => 'required'
+        ]);
+
+        $jadwalPeriksa = JadwalPeriksa::findOrFail($id);
+        $jadwalPeriksa->update([
+            'hari' => $request->hari,
+            'jam_mulai' => $request->jam_mulai,
+            'jam_selesai' => $request->jam_selesai
+        ]);
+
+        return redirect()->route('jadwal-periksa.index')
+            ->with('message', 'Berhasil Melakukan Update Data')
+            ->with('type', 'success');
+    }
+
+    public function destroy(string $id){
+        $jadwalPeriksa = JadwalPeriksa::findOrFail($id);
+        $jadwalPeriksa->delete();
+
+        return redirect()->route('jadwal-periksa.index')
+            ->with('message', 'Berhasil Melakukan Hapus Data')
+            ->with('type', 'success');
     }
 }
