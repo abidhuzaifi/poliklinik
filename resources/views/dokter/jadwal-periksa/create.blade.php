@@ -85,7 +85,7 @@
                 {{-- Buttons --}}
                 <div class="flex gap-3">
                     <button type="submit"
-                        class="flex items-center gap-2 px-6 py-2.5 bg-[#2d4499] hover:bg-[#1e2d6b] text-white rounded-lg text-sm font-semibold transition">
+                        class="flex items-center gap-2 px-6 py-2.5 bg-[#2d4499] hover:bg-[#1e2d6b] text-black rounded-lg text-sm font-semibold transition">
                         <i class="fas fa-save"></i>
                         Simpan
                     </button>
