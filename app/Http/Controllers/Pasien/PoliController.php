@@ -15,7 +15,7 @@ class PoliController extends Controller
     {
         $user = Auth::user();
         $polis = Poli::all();
-        $jadwal = JadwalPeriksa::with('dokter', 'dokter.poli')->get();
+        $jadwal = JadwalPeriksa::with(['dokter', 'dokter.poli'])->get();
 
         return view('pasien.daftar', [
             'user' => $user,

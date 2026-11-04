@@ -66,7 +66,7 @@
                             </div>
                             <input type="text"
                                    id="nama_pasien"
-                                   value="{{ auth()->user()->nama ?? 'Nama Pasien' }}"
+                                   value="{{ auth()->user()->nama ?? auth()->user()->name ?? 'Nama Pasien' }}"
                                    class="w-full px-4 py-2.5 bg-slate-100 border border-slate-200 rounded-xl text-sm font-medium text-slate-600 cursor-not-allowed focus:outline-none"
                                    readonly>
                         </div>
@@ -121,7 +121,7 @@
                             <option value="">-- Pilih Jadwal Dokter --</option>
                             @foreach($jadwals ?? [] as $jadwal)
                                 <option value="{{ $jadwal->id }}" {{ old('id_jadwal') == $jadwal->id ? 'selected' : '' }}>
-                                    👨‍⚕️ {{ $jadwal->dokter->nama ?? 'Dokter' }} | {{ $jadwal->hari }}, {{ $jadwal->jam_mulai }} - {{ $jadwal->jam_selesai }}
+                                    👨‍⚕️ {{ $jadwal->dokter->nama ?? $jadwal->dokter->name ?? 'Dokter' }} | {{ $jadwal->hari }}, {{ $jadwal->jam_mulai }} - {{ $jadwal->jam_selesai }}
                                 </option>
                             @endforeach
                         </select>
