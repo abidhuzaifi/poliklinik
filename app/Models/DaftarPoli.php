@@ -15,9 +15,10 @@ class DaftarPoli extends Model
         'no_antrian'
     ];
 
+    // PERBAIKAN UTAMA: Hubungkan ke User::class agar mengambil nama & no_rm dari tabel users
     public function pasien()
     {
-        return $this->belongsTo(Pasien::class, 'id_pasien');
+        return $this->belongsTo(User::class, 'id_pasien');
     }
 
     public function jadwalPeriksa()

@@ -26,7 +26,8 @@
                     <thead class="bg-slate-100 text-slate-500 text-xs uppercase tracking-wider">
                         <tr>
                             <th class="px-6 py-4">ID</th>
-                            <th class="px-6 py-4">Pasien</th>
+                            <th class="px-6 py-4">Nama Pasien</th>
+                            <th class="px-6 py-4">No. RM</th>
                             <th class="px-6 py-4">Keluhan</th>
                             <th class="px-6 py-4">No Antrian</th>
                             <th class="px-6 py-4 text-right">Aksi</th>
@@ -38,24 +39,34 @@
                         @forelse ($daftarPasien as $dp)
                         <tr class="hover:bg-slate-50 transition">
 
+                            {{-- ID Iterasi --}}
                             <td class="px-6 py-4 text-slate-500">
                                 {{ $loop->iteration }}
                             </td>
 
+                            {{-- Nama Pasien dari Admin --}}
                             <td class="px-6 py-4 font-semibold text-slate-800">
-                                {{ $dp->pasien->nama }}
+                                {{ $dp->pasien->nama ?? 'Pasien' }}
                             </td>
 
+                            {{-- No RM dari Pendaftaran Pasien --}}
+                            <td class="px-6 py-4 font-mono font-medium text-slate-600">
+                                {{ $dp->pasien->no_rm ?? '-' }}
+                            </td>
+
+                            {{-- Keluhan --}}
                             <td class="px-6 py-4 text-slate-500">
                                 {{ $dp->keluhan }}
                             </td>
 
-                            <td class="px-6 py-4 text-slate-500">
+                            {{-- No Antrian --}}
+                            <td class="px-6 py-4 text-slate-500 font-bold">
                                 {{ $dp->no_antrian }}
                             </td>
 
+                            {{-- Aksi --}}
                             <td class="px-6 py-4 text-right">
-                                @if ($dp->periksas->isNotEmpty())
+                                @if ($dp->periksas && $dp->periksas->isNotEmpty())
                                     <span class="badge bg-green-100 text-green-700 border border-green-200 rounded-lg px-3 py-1 text-xs font-semibold">
                                         <i class="fas fa-circle-check mr-1"></i>Sudah Diperiksa
                                     </span>
@@ -71,7 +82,7 @@
                         </tr>
                         @empty
                         <tr>
-                            <td colspan="5" class="text-center py-14 text-slate-400">
+                            <td colspan="6" class="text-center py-14 text-slate-400">
                                 <div class="flex flex-col items-center justify-center gap-2">
                                     <i class="fas fa-inbox text-3xl"></i>
                                     <span>Tidak ada data pasien periksa</span>
