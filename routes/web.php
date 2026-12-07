@@ -12,6 +12,7 @@ use App\Http\Controllers\Dokter\PeriksaPasienController;
 use App\Http\Controllers\Dokter\RiwayatPasienController;
 use App\Http\Controllers\Pasien\RiwayatPoliController;
 use App\Http\Controllers\Admin\ExportController;
+use App\Http\Controllers\ProfileController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -101,5 +102,12 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->group(function () {
     // Export Data Poli
     Route::get('/polis/export/excel', [ExportController::class, 'poliExcel'])->name('admin.polis.export.excel');
     Route::get('/polis/export/pdf', [ExportController::class, 'poliPdf'])->name('admin.polis.export.pdf');
-    
+
+});
+
+// Profil & Ganti Password (Semua Role: Admin, Dokter, Pasien)
+Route::middleware(['auth'])->group(function () {
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::put('/profile', [ProfileController::class, 'updateProfile'])->name('profile.update');
+    Route::put('/profile/password', [ProfileController::class, 'updatePassword'])->name('profile.password');
 });
