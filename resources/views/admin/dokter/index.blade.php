@@ -64,14 +64,14 @@
                             <td class="px-6 py-4">
                                 <div class="flex justify-center gap-2">
                                     <a href="{{ route('dokter.edit', $dokter->id) }}"
-                                       class="flex items-center justify-center w-8 h-8 rounded-lg bg-amber-100 text-amber-600 hover:bg-amber-200 transition"
-                                       title="Edit">
+                                        class="flex items-center justify-center w-8 h-8 rounded-lg bg-amber-100 text-amber-600 hover:bg-amber-200 transition"
+                                        title="Edit">
                                         <i class="fas fa-edit text-sm"></i>
                                     </a>
 
                                     <form action="{{ route('dokter.destroy', $dokter->id) }}"
-                                          method="POST"
-                                          onsubmit="return confirm('Apakah Anda yakin ingin menghapus dokter ini?');">
+                                            method="POST"
+                                            onsubmit="return confirm('Apakah Anda yakin ingin menghapus dokter ini?');">
                                         @csrf
                                         @method('DELETE')
 

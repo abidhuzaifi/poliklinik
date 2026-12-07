@@ -105,6 +105,12 @@
                 Pendaftaran Periksa
             </a>
 
+            <a href="{{ route('pasien.riwayat.index') }}"
+                class="{{ $baseLink }} {{ request()->routeIs('pasien.riwayat.*') ? $active : $inactive }}">
+                <i class="fas fa-history w-4 text-center"></i>
+                Riwayat Poli
+            </a>
+
         </div>
         @endif
 

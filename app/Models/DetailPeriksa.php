@@ -13,7 +13,7 @@ class DetailPeriksa extends Model
         'id_obat'
     ];
 
-    public function periksa()
+    public function periksas()
     {
         return $this->belongsTo(Periksa::class, 'id_periksa');
     }
@@ -21,5 +21,10 @@ class DetailPeriksa extends Model
     public function obat()
     {
         return $this->belongsTo(Obat::class, 'id_obat');
+    }
+
+        public function periksa()
+    {
+        return $this->belongsTo(Periksa::class, 'id_periksa');
     }
 }

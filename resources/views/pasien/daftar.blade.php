@@ -65,10 +65,10 @@
                                 </span>
                             </div>
                             <input type="text"
-                                   id="nama_pasien"
-                                   value="{{ auth()->user()->nama ?? auth()->user()->name ?? 'Nama Pasien' }}"
-                                   class="w-full px-4 py-2.5 bg-slate-100 border border-slate-200 rounded-xl text-sm font-medium text-slate-600 cursor-not-allowed focus:outline-none"
-                                   readonly>
+                                id="nama_pasien"
+                                value="{{ auth()->user()->nama ?? auth()->user()->name ?? 'Nama Pasien' }}"
+                                class="w-full px-4 py-2.5 bg-slate-100 border border-slate-200 rounded-xl text-sm font-medium text-slate-600 cursor-not-allowed focus:outline-none"
+                                readonly>
                         </div>
 
                         {{-- Nomor Rekam Medis (Otomatis dari Auth) --}}
@@ -82,11 +82,11 @@
                                 </span>
                             </div>
                             <input type="text"
-                                   id="no_rm"
-                                   name="no_rm"
-                                   value="{{ auth()->user()->no_rm ?? 'RM-BELUM-SET' }}"
-                                   class="w-full px-4 py-2.5 bg-slate-100 border border-slate-200 rounded-xl text-sm font-medium text-slate-600 cursor-not-allowed focus:outline-none"
-                                   readonly>
+                                id="no_rm"
+                                name="no_rm"
+                                value="{{ auth()->user()->no_rm ?? 'RM-BELUM-SET' }}"
+                                class="w-full px-4 py-2.5 bg-slate-100 border border-slate-200 rounded-xl text-sm font-medium text-slate-600 cursor-not-allowed focus:outline-none"
+                                readonly>
                         </div>
 
                     </div>
@@ -133,21 +133,21 @@
                             Keluhan Kesehatan <span class="text-red-500">*</span>
                         </label>
                         <textarea name="keluhan"
-                                  id="keluhan"
-                                  rows="4"
-                                  placeholder="Tuliskan keluhan atau gejala yang Anda rasakan secara singkat..."
-                                  class="w-full px-4 py-3 bg-white border border-slate-300 rounded-xl text-sm text-slate-800 focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100 transition shadow-sm resize-none"
-                                  required>{{ old('keluhan') }}</textarea>
+                                id="keluhan"
+                                rows="4"
+                                placeholder="Tuliskan keluhan atau gejala yang Anda rasakan secara singkat..."
+                                class="w-full px-4 py-3 bg-white border border-slate-300 rounded-xl text-sm text-slate-800 focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100 transition shadow-sm resize-none"
+                                required>{{ old('keluhan') }}</textarea>
                     </div>
 
                     {{-- Button Submit --}}
-                    <div class="pt-4 flex items-center justify-end gap-3 border-t border-slate-100">
-                        <button type="submit"
-                                class="w-full sm:w-auto px-6 py-3 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-bold text-sm rounded-xl shadow-lg shadow-blue-500/30 hover:shadow-blue-500/50 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer border-0">
-                            <i class="fas fa-paper-plane text-xs"></i>
-                            <span>Daftar Poli Sekarang</span>
-                        </button>
-                    </div>
+                <div class="pt-4 flex items-center justify-center gap-3 border-t border-slate-100">
+                    <button type="submit"
+                            class="inline-flex items-center justify-center gap-1.5 px-4 py-2 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-black text-xs font-semibold rounded-xl shadow-sm hover:shadow transition-all cursor-pointer border-0">
+                        <i class="fas fa-paper-plane text-[11px]"></i>
+                        <span>Daftar Poli Sekarang</span>
+                    </button>
+                </div>
                 </form>
 
             </div>
