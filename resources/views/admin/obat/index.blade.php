@@ -1,34 +1,46 @@
 <x-layouts.app title="Data Obat">
 
     {{-- Header --}}
-    <div class="flex items-center gap-4 justify-between mb-6">
+    <div class="flex flex-col items-start gap-4 mb-6 min-w-0">
         <h2 class="text-2xl font-bold text-slate-800">
             Data Obat
         </h2>
 
-        <a href="{{ route('obat.create') }}" class="inline-flex items-center gap-2 px-5 py-2.5 
-                bg-primary hover:bg-primary/90 
-                text-white text-sm font-semibold 
-                rounded-xl transition">
-            <i class="fas fa-plus text-xs"></i>
-            Tambah Obat
-        </a>
+        <div class="flex flex-wrap items-center gap-2 min-w-0">
+            <a href="{{ route('admin.obat.export.excel') }}"
+            class="inline-flex items-center gap-2 px-5 py-2.5 bg-primary hover:bg-primary/90 text-white text-sm font-semibold rounded-xl transition shrink-0">
+                <i class="fas fa-file-excel text-xs"></i>
+                Export Excel
+            </a>
+
+            <a href="{{ route('admin.obat.export.pdf') }}"
+            class="inline-flex items-center gap-2 px-5 py-2.5 bg-primary hover:bg-primary/90 text-white text-sm font-semibold rounded-xl transition shrink-0">
+                <i class="fas fa-file-pdf text-xs"></i>
+                Export PDF
+            </a>
+
+            <a href="{{ route('obat.create') }}"
+            class="inline-flex items-center gap-2 px-5 py-2.5 bg-primary hover:bg-primary/90 text-white text-sm font-semibold rounded-xl transition shrink-0">
+                <i class="fas fa-plus text-xs"></i>
+                Tambah Obat
+            </a>
+        </div>
     </div>
 
     {{-- Card --}}
-    <div class="card bg-base-100 shadow-md rounded-2 border">
-        <div class="card-body p-0">
+    <div class="card bg-base-100 shadow-md rounded-2 border w-full max-w-full min-w-0 overflow-hidden">
+        <div class="card-body p-0 min-w-0">
 
-            <div class="overflow-x-auto">
+            <div class="overflow-x-auto w-full max-w-full">
                 <table class="table w-full">
 
                     {{-- Table Head --}}
                     <thead class="bg-slate-50 text-slate-500 uppercase text-xs tracking-wider">
                         <tr>
-                            <th class="px-6 py-4">Nama Obat</th>
-                            <th class="px-6 py-4">Kemasan</th>
-                            <th class="px-6 py-4">Harga</th>
-                            <th class="px-6 py-4 text-right">Aksi</th>
+                            <th class="px-6 py-4 whitespace-nowrap">Nama Obat</th>
+                            <th class="px-6 py-4 whitespace-nowrap">Kemasan</th>
+                            <th class="px-6 py-4 whitespace-nowrap">Harga</th>
+                            <th class="px-6 py-4 text-right whitespace-nowrap">Aksi</th>
                         </tr>
                     </thead>
 
@@ -37,35 +49,35 @@
                         @forelse($obats as $obat)
                         <tr class="border-t border-slate-100 hover:bg-slate-50 transition">
 
-                            <td class="px-6 py-4 font-semibold text-slate-800">
+                            <td class="px-6 py-4 font-semibold text-slate-800 whitespace-nowrap">
                                 {{ $obat->nama_obat }}
                             </td>
 
-                            <td class="px-6 py-4">
+                            <td class="px-6 py-4 whitespace-nowrap">
                                 <span class="inline-block px-3 py-1 text-xs font-semibold 
                                             rounded-full bg-green-100 text-green-600">
                                     {{ $obat->kemasan ?? '-' }}
                                 </span>
                             </td>
 
-                            <td class="px-6 py-4 font-semibold text-slate-800">
+                            <td class="px-6 py-4 font-semibold text-slate-800 whitespace-nowrap">
                                 Rp {{ number_format($obat->harga, 0, ',', '.') }}
                             </td>
 
-                            <td class="px-6 py-4 text-right">
-                                <div class="flex justify-end gap-2">
+                            <td class="px-6 py-4 text-right whitespace-nowrap">
+                                <div class="flex justify-end gap-2 shrink-0">
 
                                     {{-- Edit --}}
                                     <a href="{{ route('obat.edit', $obat->id) }}" class="inline-flex items-center gap-1 px-4 py-2 
                                             bg-amber-500 hover:bg-amber-600 
                                             text-black text-xs font-semibold 
-                                            rounded-lg transition">
+                                            rounded-lg transition shrink-0">
                                         <i class="fas fa-pen text-xs"></i>
                                         Edit
                                     </a>
 
                                     {{-- Delete --}}
-                                    <form action="{{ route('obat.destroy', $obat->id) }}" method="POST">
+                                    <form action="{{ route('obat.destroy', $obat->id) }}" method="POST" class="shrink-0">
                                         @csrf
                                         @method('DELETE')
 
@@ -73,7 +85,7 @@
                                             onclick="return confirm('Yakin ingin menghapus obat ini?')" class="inline-flex items-center gap-1 px-4 py-2 
                                                 bg-red-500 hover:bg-red-600 
                                                 text-white text-xs font-semibold 
-                                                rounded-lg transition">
+                                                rounded-lg transition shrink-0">
                                             <i class="fas fa-trash text-xs"></i>
                                             Hapus
                                         </button>

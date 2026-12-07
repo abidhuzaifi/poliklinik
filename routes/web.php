@@ -11,6 +11,7 @@ use App\Http\Controllers\Pasien\PoliController;
 use App\Http\Controllers\Dokter\PeriksaPasienController;
 use App\Http\Controllers\Dokter\RiwayatPasienController;
 use App\Http\Controllers\Pasien\RiwayatPoliController;
+use App\Http\Controllers\Admin\ExportController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -83,5 +84,22 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->group(function () {
     Route::resource('polis', AdminPoliController::class);
     Route::resource('dokter', DokterController::class);
     Route::resource('pasien', PasienController::class);
-    Route::resource('obat', ObatController::class); 
+    Route::resource('obat', ObatController::class);
+
+    // Export Data Dokter
+    Route::get('/dokter/export/excel', [ExportController::class, 'dokterExcel'])->name('admin.dokter.export.excel');
+    Route::get('/dokter/export/pdf', [ExportController::class, 'dokterPdf'])->name('admin.dokter.export.pdf');
+
+    // Export Data Pasien
+    Route::get('/pasien/export/excel', [ExportController::class, 'pasienExcel'])->name('admin.pasien.export.excel');
+    Route::get('/pasien/export/pdf', [ExportController::class, 'pasienPdf'])->name('admin.pasien.export.pdf');
+
+    // Export Data Obat
+    Route::get('/obat/export/excel', [ExportController::class, 'obatExcel'])->name('admin.obat.export.excel');
+    Route::get('/obat/export/pdf', [ExportController::class, 'obatPdf'])->name('admin.obat.export.pdf');
+
+    // Export Data Poli
+    Route::get('/polis/export/excel', [ExportController::class, 'poliExcel'])->name('admin.polis.export.excel');
+    Route::get('/polis/export/pdf', [ExportController::class, 'poliPdf'])->name('admin.polis.export.pdf');
+    
 });

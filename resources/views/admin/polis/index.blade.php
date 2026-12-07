@@ -1,41 +1,53 @@
 <x-layouts.app title="Data Poli">
 
     {{-- Header --}}
-    <div class="flex items-center gap-4 justify-between mb-6">
+    <div class="flex flex-col items-start gap-4 mb-6 min-w-0">
         <h2 class="text-2xl font-bold text-slate-800">
             Data Poli
         </h2>
 
-        <a href="{{ route('polis.create') }}" class="inline-flex items-center gap-2 px-5 py-2.5 
-                bg-primary hover:bg-primary/90 
-                text-white text-sm font-semibold 
-                rounded-xl transition">
-            <i class="fas fa-plus text-xs"></i>
-            Tambah Poli
-        </a>
+        <div class="flex flex-wrap items-center gap-2 min-w-0">
+            <a href="{{ route('admin.polis.export.excel') }}"
+            class="inline-flex items-center gap-2 px-4 py-2.5 bg-primary hover:bg-primary/90 text-white text-sm font-semibold rounded-xl transition shrink-0">
+                <i class="fas fa-file-excel text-xs"></i>
+                Export Excel
+            </a>
+
+            <a href="{{ route('admin.polis.export.pdf') }}"
+            class="inline-flex items-center gap-2 px-4 py-2.5 bg-primary hover:bg-primary/90 text-white text-sm font-semibold rounded-xl transition shrink-0">
+                <i class="fas fa-file-pdf text-xs"></i>
+                Export PDF
+            </a>
+
+            <a href="{{ route('polis.create') }}"
+            class="inline-flex items-center gap-2 px-4 py-2.5 bg-primary hover:bg-primary/90 text-white text-sm font-semibold rounded-xl transition shrink-0">
+                <i class="fas fa-plus text-xs"></i>
+                Tambah Poli
+            </a>
+        </div>
     </div>
 
     {{-- Alert Error --}}
     @if(session('error'))
-    <div class="alert alert-error mb-4 rounded-xl shadow-sm">
-        <i class="fas fa-circle-xmark"></i>
-        <span>{{ session('error') }}</span>
+    <div class="alert alert-error mb-4 rounded-xl shadow-sm min-w-0">
+        <i class="fas fa-circle-xmark shrink-0"></i>
+        <span class="break-words">{{ session('error') }}</span>
     </div>
     @endif
 
     {{-- Card --}}
-    <div class="card bg-base-100 shadow-md rounded-2 border">
-        <div class="card-body p-0">
+    <div class="card bg-base-100 shadow-md rounded-2 border w-full max-w-full min-w-0 overflow-hidden">
+        <div class="card-body p-0 min-w-0">
 
-            <div class="overflow-x-auto">
+            <div class="overflow-x-auto w-full max-w-full">
                 <table class="table table-zebra w-full">
 
                     {{-- Head --}}
                     <thead class="bg-slate-100 text-slate-500 text-xs uppercase tracking-wider">
                         <tr>
-                            <th class="px-6 py-4">Nama Poli</th>
-                            <th class="px-6 py-4">Keterangan</th>
-                            <th class="px-6 py-4 text-right">Aksi</th>
+                            <th class="px-6 py-4 whitespace-nowrap">Nama Poli</th>
+                            <th class="px-6 py-4 whitespace-nowrap">Keterangan</th>
+                            <th class="px-6 py-4 text-right whitespace-nowrap">Aksi</th>
                         </tr>
                     </thead>
 
@@ -44,32 +56,32 @@
                         @forelse($polis as $poli)
                         <tr class="hover:bg-slate-50 transition">
 
-                            <td class="px-6 py-4 font-semibold text-slate-800">
+                            <td class="px-6 py-4 font-semibold text-slate-800 whitespace-nowrap">
                                 {{ $poli->nama_poli }}
                             </td>
 
-                            <td class="px-6 py-4 text-slate-500">
+                            <td class="px-6 py-4 text-slate-500 whitespace-nowrap">
                                 {{ $poli->keterangan }}
                             </td>
 
-                            <td class="px-6 py-4 text-right">
-                                <div class="flex justify-end gap-2">
+                            <td class="px-6 py-4 text-right whitespace-nowrap">
+                                <div class="flex justify-end gap-2 shrink-0">
 
                                     {{-- Edit --}}
                                     <a href="{{ route('polis.edit', $poli->id) }}" class="inline-flex items-center gap-1 px-4 py-2 
                                             bg-amber-500 hover:bg-amber-600 
                                             text-black text-xs font-semibold 
-                                            rounded-lg transition">
+                                            rounded-lg transition shrink-0">
                                         <i class="fas fa-pen text-xs"></i>
                                         Edit
                                     </a>
                                     {{-- Delete --}}
-                                    <form action="{{ route('polis.destroy', $poli->id) }}" method="POST">
+                                    <form action="{{ route('polis.destroy', $poli->id) }}" method="POST" class="shrink-0">
                                         @csrf
                                         @method('DELETE')
                                         <button type="submit"
                                             onclick="return confirm('Yakin ingin menghapus poli ini?')" class="btn btn-sm bg-red-500 hover:bg-red-600 
-                                                    text-white border-none rounded-lg px-4">
+                                                    text-white border-none rounded-lg px-4 shrink-0">
                                             <i class="fas fa-trash"></i>
                                             Hapus
                                         </button>
